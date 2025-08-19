@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Todo App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      margin: 10px 0;
+      width: 300px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      justify-content: center;
+    }
+
+    button {
+      padding: 8px 12px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-right: 5px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .delete-btn {
+      background-color: #dc3545;
+    }
+
+    .delete-btn:hover {
+      background-color: #a6001a;
+    }
+
+    #root {
+      margin-top: 20px;
+    }
+
+    .todo {
+      background-color: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .todo div {
+      margin: 5px 0;
+    }
+
+    .done {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Todo App</h1>
+
+  <input type="text" placeholder="Enter Title" id="title"> <br>
+  <input type="text" placeholder="Enter Description" id="description"> <br>
+  <button onclick="addTodo()">Add Todo</button>
+
+  <div id="root"></div>
+
+  <script>
+    let globalId = 1;
+
+    function markAsDone(todoId){
+      const parent = document.getElementById(todoId);
+      parent.children[2].outerHTML = `<div class="done">Done!</div>`;
+    }
+
+    function deleteTodo(todoId){
+      const todo = document.getElementById(todoId);
+      todo.remove();
+    }
+
+    function createChild(title, description, id) {
+      const childDiv = document.createElement("div");
+      childDiv.className = "todo";
+      childDiv.setAttribute("id", id);
+
+      const grandDiv1 = document.createElement("div");
+      grandDiv1.innerHTML = `<strong>Title:</strong> ${title}`;
+
+      const grandDiv2 = document.createElement("div");
+      grandDiv2.innerHTML = `<strong>Description:</strong> ${description}`;
+
+      const buttonContainer = document.createElement("div");
+
+      const doneBtn = document.createElement("button");
+      doneBtn.innerHTML = "Mark as Done";
+      doneBtn.onclick = function () {
+        markAsDone(id);
+      };
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.innerHTML = "Delete";
+      deleteBtn.className = "delete-btn";
+      deleteBtn.onclick = function () {
+        deleteTodo(id);
+      };
+
+      buttonContainer.appendChild(doneBtn);
+      buttonContainer.appendChild(deleteBtn);
+
+      childDiv.appendChild(grandDiv1);
+      childDiv.appendChild(grandDiv2);
+      childDiv.appendChild(buttonContainer);
+
+      return childDiv;
+    }
+
+    function addTodo(){
+      const title = document.getElementById("title").value;
+      const description = document.getElementById("description").value;
+
+      if (title.trim() === "" || description.trim() === "") {
+        alert("Please enter both title and description.");
+        return;
+      }
+
+      const parent = document.getElementById("root");
+      parent.appendChild(createChild(title, description, globalId++));
+
+      document.getElementById("title").value = "";
+      document.getElementById("description").value = "";
+    }
+  </script>
+
+</body>
+</html>
